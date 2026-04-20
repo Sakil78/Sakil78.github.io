@@ -264,7 +264,8 @@ main {
   --parallelowow-color-step: 0;
   --parallelowow-probability: 0.25;
   --parallelowow-stroke-weight: 0.5;
-  background: paint(parallelowow), var(--parallelowow-base-color);
+  background-color: var(--parallelowow-base-color);
+  background-image: paint(parallelowow);
   color: white;
   width: 100%;
   margin: 0;
