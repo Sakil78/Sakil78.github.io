@@ -11,6 +11,9 @@
   --ld-text: light-dark(var(--onyx), var(--white));
   --ld-projects: light-dark(var(--white), #2E313D);
   --ld-blue: light-dark(var(--windsurfing), #6DADD0);
+  --coral: #c9304a;
+  --coral-dark: #a8233a;
+  --navy: #1f2733;
   --corners: 24px 0;
   --corners-sm: 10px 0;
   --base-font-size: 1rem;
@@ -19,6 +22,8 @@
 /* set the box sizing to border-box for layouts */
 html {
   box-sizing: border-box;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   color-scheme: light dark;
 }
 
@@ -44,15 +49,173 @@ html:has(#mode-switcher #dark:checked) {
 
 /* Basic page set to our font size and font family. Link to the font family in CodePen under Settings - CSS - External stylesheets and pens. */
 body {
+  margin: 0;
   font-size: var(--base-font-size);
   font-family: "Inter", sans-serif;
   background-color: var(--ld-bkgd);
   color: var(--ld-text);
 }
 
+/* ── Navigation ────────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: light-dark(white, #2E313D);
+  border-bottom: 1px solid light-dark(#e3e4e8, #454b57);
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-weight: 300;
+}
+
+.site-nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.35rem 1rem;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+}
+
+.site-nav a {
+  color: light-dark(black, white);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ld-blue);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+}
+
+.brand-s {
+  width: 1.75rem;
+  height: 2rem;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* the drawn "S" is black, so turn it white in dark mode */
+html:has(#mode-switcher #dark:checked) .brand-s {
+  filter: invert(1);
+}
+
+.nav-links {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  /* second row on phones */
+  order: 1;
+  width: 100%;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--coral);
+  border-radius: var(--corners-sm);
+  background-color: var(--coral);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+
+.button:hover {
+  background-color: var(--coral-dark);
+  border-color: var(--coral-dark);
+  color: white;
+}
+
+.button-outline {
+  background-color: transparent;
+  border-color: white;
+}
+
+.button-outline:hover {
+  background-color: white;
+  border-color: white;
+  color: var(--navy);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--marina);
+  outline-offset: 3px;
+}
+
+/* ── Hero role typewriter ──────────────────────────────────── */
+.role {
+  margin: 0.5rem 0 0;
+  min-height: 1.5em;
+  font-size: calc(var(--base-font-size) * 1.25);
+  font-weight: 600;
+}
+
+#typedRole {
+  color: var(--ld-blue);
+}
+
+.role-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background-color: var(--coral);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.highlights {
+  list-style-type: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* emoji in its own column so wrapped lines stay aligned */
+.highlights li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+}
+
+.main-article .icons {
+  margin-top: 2rem;
+  gap: 1.25rem;
+}
+
 /* ── Hero Section (full viewport height, mouse anchors here) ── */
 #home {
-  min-height: 100vh;
+  min-height: calc(100vh - 9rem);
   position: relative;
   display: grid;
   place-content: center;
@@ -169,11 +332,10 @@ ul svg {
   margin: 0 auto;
 }
 
-/* projects */
+/* ── Projects ──────────────────────────────────────────────── */
 main {
   margin-top: 5rem;
-  margin-bottom: 3rem;
-  text-align: center;
+  margin-bottom: 5rem;
 }
 
 .projects {
@@ -182,13 +344,41 @@ main {
   gap: 3rem;
 }
 
+/* phones: screenshot on top, text underneath */
 .project {
-  background-color: var(--ld-projects);
-  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--navy);
+  color: var(--white);
   border-radius: var(--corners);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.project .text {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.project-number {
+  display: block;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ff7f8c;
+}
+
+.project h3 {
+  margin-top: 0.5rem;
+  font-size: calc(var(--base-font-size) * 1.6);
 }
 
 .project ul {
@@ -197,64 +387,58 @@ main {
   list-style-type: none;
   display: flex;
   flex-flow: row wrap;
-  justify-content: center;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 .project li {
-  background-color: var(--marina);
-  color: var(--white);
-  padding: 0.5rem;
+  background-color: rgba(255, 255, 255, .14);
+  padding: 0.35rem 0.7rem;
   border-radius: var(--corners-sm);
-  font-size: calc(var(--base-font-size) * 0.85);
+  font-size: calc(var(--base-font-size) * 0.8);
 }
 
-.project img {
-  grid-row: 1/2;
+.project-links {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
-.img-border {
-  border: 1px solid var(--onyx);
+/* ── Skills ────────────────────────────────────────────────── */
+#skills {
+  margin-top: 5rem;
 }
 
-/* ── Other Projects Section ────────────────────────────────── */
-.other-projects {
-  text-align: center;
-}
-
-.footer-text {
-  color: var(--ld-text);
-  line-height: 1.5;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-.footer-text h3 {
-  font-size: calc(var(--base-font-size) * 0.85);
-}
-
-.footer-text-box ul {
-  font-size: calc(var(--base-font-size) * 0.85);
+.skills {
   list-style-type: none;
   margin: 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 1rem;
 }
 
-.footer-text-box li {
-  line-height: 2;
+.skills li {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.5rem;
+  background-color: var(--ld-projects);
+  border-radius: var(--corners);
+  font-size: calc(var(--base-font-size) * 0.85);
+  text-align: center;
 }
 
-.h2-footer {
+/* white tile keeps dark logos visible in dark mode */
+.skills img {
+  box-sizing: content-box;
+  padding: 0.6rem;
+  background-color: white;
+  border-radius: var(--corners-sm);
+}
+
+.section-heading {
   margin: 2rem 0;
-}
-
-.footer-text .social {
-  fill: var(--ld-text);
-}
-
-.footer-text .social:hover {
-  fill: var(--marina);
 }
 
 /* ── Contact Section (full-width, outside .wrapper) ───────── */
@@ -403,7 +587,7 @@ main {
     white-space: nowrap;
     display: flex;
     justify-content: center;
-    margin-bottom: 2rem;
+    margin: 0;
   }
 
   .radio-switch legend {
@@ -520,16 +704,29 @@ main {
     justify-content: flex-start;
   }
 
-  .other-projects {
-    text-align: left;
+  html {
+    scroll-padding-top: 4.5rem;
   }
 
-  .footer-text {
-    grid-template-columns: repeat(3, 1fr);
+  .site-nav {
+    padding: 0.4rem 1rem;
+    column-gap: 2rem;
+    font-size: 1.05rem;
   }
 
-  .footer-text .icons {
-    grid-column: 1/4;
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .brand-s {
+    width: 2rem;
+    height: 2.3rem;
+  }
+
+  .nav-links {
+    order: 0;
+    width: auto;
+    margin-left: auto;
   }
 
   .radio-switch {
@@ -538,21 +735,104 @@ main {
 }
 
 @media (min-width: 850px) {
-  main {
-    text-align: left;
-  }
-
+  /* wide screens: screenshot fills one side and fades into the text; sides alternate */
   .project {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
   }
 
   .project img {
-    grid-row: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 62%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: left center;
   }
 
-  .project ul {
-    justify-content: flex-start;
+  .project::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(to right, transparent 32%, var(--navy) 55%);
+  }
+
+  .project .text {
+    z-index: 2;
+    width: 46%;
+    margin-left: auto;
+    padding: 2.5rem;
+  }
+
+  /* FlashPrepAI: keep the centred illustration clear of the fade */
+  .project:nth-child(3) img {
+    object-position: 65% center;
+  }
+
+  .project:nth-child(even) img {
+    left: auto;
+    right: 0;
+    object-position: right center;
+  }
+
+  .project:nth-child(even)::before {
+    background: linear-gradient(to left, transparent 32%, var(--navy) 55%);
+  }
+
+  .project:nth-child(even) .text {
+    margin-left: 0;
+  }
+
+  .project-number {
+    font-size: 6rem;
+  }
+
+  .skills {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* very small phones: keep the name and switch on one row */
+@media (max-width: 359px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .brand-s {
+    width: 1.6rem;
+    height: 1.85rem;
+  }
+
+  .radio-switch label {
+    font-size: 0.8rem;
+  }
+}
+
+/* visitors who turn off animations see the full role list and no moving parts */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .role-typed {
+    display: none;
+  }
+
+  .role-static {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    white-space: normal;
   }
 }
